@@ -1,3 +1,6 @@
+2026-12-06 Franz Holzinger  <franz@ttproducts.de>
+	* Enhance PageContentPreviewRenderingListenerBase with generic CType/list_type filtering, FlexFormFieldValues support for TYPO3 v14, and configurable LLL preview labels
+
 2026-09-29 Franz Holzinger <franz@ttproducts.de>
     * compatibility improvement: rework all Session classes for TYPO3 13 and 14
 
