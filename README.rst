@@ -28,6 +28,7 @@ Parts of the former methods have been integrated into the namespace classes.
 Requirements
 ------------
 
+• 2.4.11 and later require PHP 8.2 - 8.5 and TYPO3 13.4 - 14.x (includes enhanced ``PageContentPreviewRenderingListenerBase`` for ``CType`` plugins and ``FlexFormFieldValues``)
 • 2.4 requires TYPO3 13.4 - 14.x
 • 2.3 requires TYPO3 12.4 - 13.x
 • 2.2.0 and 2.0.5 contain the class JambageCom\Div2007\Compatibility\AbstractPlugin as replacement for
@@ -57,7 +58,7 @@ extensions.
 
 Use this setup to overwrite the privacy policy conditions:
 
-example:
+Example:
 ~~~~~~~~
 
 ::
@@ -67,6 +68,40 @@ example:
        privacy_policy.acknowledged = I agree and confirm to have read the privacy policy.
        privacy_policy.hint_1 = A telephone call or an email sent to us is enough to be deleted from our database. You can do this at any time.
      }
+   }
+
+
+Backend Page Module Preview Listener
+------------------------------------
+
+The class ``JambageCom\Div2007\Base\PageContentPreviewRenderingListenerBase``
+provides a generic event listener for ``PageContentPreviewRenderingEvent`` in
+TYPO3 13 and 14. It automatically filters ``tt_content`` records by
+``$extensionKey`` (matching both dedicated ``CType`` identifiers and legacy
+``list_type`` plugins) and reads FlexForm values from ``FlexFormFieldValues``
+or XML strings.
+
+Subclasses can customize the preview output via protected properties:
+
+* ``$extensionKey`` (required): Extension key used to match ``CType`` or ``list_type``.
+* ``$allowedTypes`` (optional): Explicit list of ``CType`` / ``list_type`` names.
+* ``$flexFormFieldName`` (default: ``'display_mode'``): FlexForm field to read.
+* ``$labelPrefix`` (optional): ``LLL:EXT:...`` prefix for translated labels.
+* ``$configuredLabelKey`` (optional): Translation key with ``%s`` placeholder (falls back to ``CODE: %s``).
+* ``$notConfiguredLabelKey`` (optional): Translation key shown when the FlexForm field is empty.
+
+Example:
+~~~~~~~~
+
+.. code-block:: php
+
+   class MyPreviewListener extends PageContentPreviewRenderingListenerBase
+   {
+       public string $extensionKey = 'my_ext';
+       protected string $flexFormFieldName = 'style';
+       protected string $labelPrefix = 'LLL:EXT:my_ext/Resources/Private/Language/locallang.xlf:';
+       protected string $configuredLabelKey = 'cms_layout.style';
+       protected string $notConfiguredLabelKey = 'cms_layout.not_configured';
    }
 
 
