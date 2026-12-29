@@ -107,7 +107,7 @@ class StaticInfoTablesApi implements SingletonInterface
                     $conf = $GLOBALS['TSFE']->tmpl->setup['plugin.']['tx_staticinfotables_pi1.'];
                 } else if ($this->version >= 13) {
                     $fullTypoScript =
-                        $request->getAttribute('frontend.typoscript')->getSetupArray();
+                        $request->getAttribute('frontend.typoscript')?->getSetupArray() ?? [];
                     $conf = $fullTypoScript['plugin.']['tx_staticinfotables_pi1.'] ?? [];
                 }
             }
