@@ -326,11 +326,7 @@ class StaticInfoTablesApi implements SingletonInterface
 
         if ($addWhere) {
             $addWhere = QueryHelper::stripLogicalOperatorPrefix($addWhere);
-            if (empty($queryBuilder->getQueryPart('where'))) {
-                $queryBuilder->where($addWhere);
-            } else {
-                $queryBuilder->andWhere($addWhere);
-            }
+            $queryBuilder->andWhere($addWhere);
         }
         $statement = $queryBuilder->executeQuery();
         while ($row = $statement->fetchAssociative()) {
@@ -397,11 +393,7 @@ class StaticInfoTablesApi implements SingletonInterface
         }
         if ($addWhere) {
             $addWhere = QueryHelper::stripLogicalOperatorPrefix($addWhere);
-            if (empty($queryBuilder->getQueryPart('where'))) {
-                $queryBuilder->where($addWhere);
-            } else {
-                $queryBuilder->andWhere($addWhere);
-            }
+            $queryBuilder->andWhere($addWhere);
         }
         $statement = $queryBuilder->executeQuery();
         while ($row = $statement->fetchAssociative()) {
